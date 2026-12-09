@@ -7,27 +7,45 @@ main{max-width:760px;margin:0 auto}h1{color:#00f0ff}h2{color:#ff00aa;margin-top:
 code{background:#12121a;padding:1px 5px;border-radius:4px}.meta{color:#6a7a8a}
 </style></head><body><main>
 <h1>Fleet Radar — Privacy Policy</h1>
-<p class="meta">Effective November 28, 2026 · App: Fleet Radar (<code>com.fleetradar.app</code>) for Android · Developer: Frank Conway</p>
+<p class="meta">Version 1.4.2 · Effective December 8, 2026 · App: Fleet Radar (<code>com.fleetradar.app</code>) for Android · Developer: Frank Conway</p>
 
-<p><strong>Short version:</strong> Fleet Radar works entirely on your phone. The Wi-Fi and Bluetooth signals it detects never leave your device. The only data that leaves the device is purchase information handled by Google Play and RevenueCat when you buy or restore Fleet Radar Pro.</p>
+<p><strong>Short version:</strong> Fleet Radar works entirely on your phone. The Wi-Fi and Bluetooth signals it detects, the log it saves, your safe lists and labels, and — only if you turn it on — the location tags on those signals all stay on your device, encrypted when saved. The only data that leaves the device is purchase information handled by Google Play and RevenueCat when you buy or restore Fleet Radar Pro.</p>
 
 <h2>What the app does</h2>
-<p>Fleet Radar passively listens for nearby Wi-Fi networks and Bluetooth (BLE and classic) devices and shows them in a live list and radar. It looks up the maker of each device from a database bundled inside the app (no internet lookup) and can flag fleet/vehicle hardware, police/EMS-style network names and items on your own watch list. It never connects to networks and never pairs with devices.</p>
+<p>Fleet Radar passively listens for nearby Wi-Fi networks and Bluetooth (BLE and classic) devices and shows them in a live list and radar. It looks up the maker of each device from a database bundled inside the app (no internet lookup) and can flag fleet/vehicle hardware, police/EMS-style network names and items on your own watch list. It never connects to networks and never pairs with devices. You can also keep safe lists of devices you know, and get a quiet vibration when something new stays near one of your saved places.</p>
 
 <h2>Data processed on your device only</h2>
 <ul>
-<li><strong>Nearby signal information</strong> — network names (SSIDs), device names, MAC/BSSID addresses, signal strength, channel and the time they were seen. This is held in the app's memory for the current session and is <strong>not</strong> uploaded, shared or sold. It is cleared when the app is closed or when you tap Clear.</li>
-<li><strong>Your settings and rules</strong> — alert tone/vibration choices, watch list and custom rules are stored locally on your phone in app storage. Uninstalling the app removes them.</li>
-<li><strong>CSV export</strong> — if you use the Pro export feature, the file is created on your device and only leaves it when <em>you</em> choose where to share it from the Android share sheet.</li>
+<li><strong>Nearby signal information</strong> — network names (SSIDs), device names, MAC/BSSID addresses, signal strength, channel and the time they were seen. The app uses this information only on your phone.</li>
+<li><strong>Saved log (new in 1.4.0)</strong> — the signal log and alert history are saved on your phone so they survive closing the app. They are encrypted with AES-256 using a key held in the Android Keystore, which cannot be exported. You choose how long to keep them: 7, 30 or 90 days (30 by default); older entries are dropped automatically. <strong>LOG → CLEAR</strong> deletes the saved log, alert history and visit history at any time. Uninstalling the app also deletes them.</li>
+<li><strong>Safe lists and mutes</strong> — devices you mark safe or mute, and the names of your safe lists (for example Home or Vehicle), are stored encrypted on your phone, the same way as the saved log.</li>
+<li><strong>Your labels (new in 1.4.1)</strong> — if you tag a device with your own label (for example "Our fleet"), the label name and a few technical details of that device (its hardware address prefix, network or Bluetooth name pattern, security type and advertised Bluetooth service IDs) are stored encrypted on your phone so the app can <em>suggest</em> the same label for similar devices later. Suggestions are never applied without your confirmation, and labels are never uploaded. Delete a label any time from the SAFE tab.</li>
+<li><strong>Your settings and rules</strong> — alert tone/vibration choices, discreet mode, watch list and custom rules are stored locally on your phone in app storage. Uninstalling the app removes them.</li>
+<li><strong>CSV / JSON export (Pro)</strong> — only when you tap export, a file is created on your device. It is a <em>plain, unencrypted</em> file so other apps can open it. It leaves your phone only when <em>you</em> choose where to share it from the Android share sheet, and from then on it is outside Fleet Radar's control. Temporary export files are deleted from the app's cache after 24 hours.</li>
 </ul>
+
+<h2>Optional location tagging (off by default)</h2>
+<p>Settings → “Tag hits with location” is <strong>off unless you turn it on</strong>. If you turn it on, while scanning Fleet Radar records your phone's position (roughly every 30 seconds or 25 metres) and saves the last position with each signal it hears, so you can later open that spot in Google Maps or Waze.</p>
+<ul>
+<li>Location tags are stored <strong>only on your device</strong>, inside the encrypted saved log, and follow the same 7/30/90-day retention and CLEAR controls.</li>
+<li>They are <strong>never uploaded</strong> to us or anyone else, and never used for ads or analytics.</li>
+<li>If you turn the setting off, no new locations are recorded. Locations already saved stay until they expire or you tap CLEAR.</li>
+<li>The position saved is <em>your phone's</em> position when it heard a signal, not the location of the other device.</li>
+<li>If you export the log while it contains location tags, the exported CSV/JSON file will include them, as plain text.</li>
+<li>Opening a tagged hit in Google Maps or Waze passes those coordinates to that app through Android, only when you tap the button. Google Maps or Waze then handle it under their own privacy policies.</li>
+</ul>
+
+<h2>Backups</h2>
+<p>Fleet Radar turns off Android cloud backup and excludes its data from device-to-device transfers, so the saved log, safe lists and settings are not copied to Google's backup or to a new phone.</p>
 
 <h2>Permissions</h2>
 <ul>
-<li><strong>Location (precise)</strong> — required by Android for any app that scans Wi-Fi and Bluetooth. Fleet Radar does <strong>not</strong> read, record or transmit your GPS location.</li>
+<li><strong>Location (precise)</strong> — required by Android for any app that scans Wi-Fi and Bluetooth. Fleet Radar uses it for scanning. It reads your phone's location <strong>only if you turn on location tagging</strong> (see above), and keeps that on your phone.</li>
 <li><strong>Nearby devices / Nearby Wi-Fi devices / Bluetooth</strong> — to scan for Wi-Fi and Bluetooth signals.</li>
-<li><strong>Notifications</strong> — to show alerts (a Pro feature) and the scanning-status notification.</li>
+<li><strong>Notifications</strong> — to show alerts (a Pro feature) and the scanning-status notification. Lock-screen content is hidden or generic by default.</li>
 <li><strong>Foreground service (location type), vibrate</strong> — to keep scanning reliably while the app is running and to buzz on alerts.</li>
 </ul>
+<p>Fleet Radar does <strong>not</strong> request background location (“Allow all the time”).</p>
 
 <h2>Purchases (Fleet Radar Pro)</h2>
 <p>Fleet Radar Pro is sold as a subscription or one-time purchase through Google Play Billing, with entitlement management provided by <a href="https://www.revenuecat.com/">RevenueCat</a>. To process and verify purchases, RevenueCat and Google receive purchase and subscription information (for example product purchased, purchase time and status), an anonymous app user ID generated by RevenueCat, and basic device/app information needed for billing. Payments are processed by Google; Fleet Radar never sees your card details. See the <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. You can manage or cancel a subscription any time in Google Play (<em>Payments &amp; subscriptions → Subscriptions</em>).</p>
@@ -38,16 +56,17 @@ code{background:#12121a;padding:1px 5px;border-radius:4px}.meta{color:#6a7a8a}
 <li>No advertising and no advertising ID use.</li>
 <li>No analytics or crash-reporting SDKs.</li>
 <li>No sale or sharing of personal data with third parties (other than the purchase processing described above).</li>
+<li>No upload of scan results, saved logs, safe lists, labels or location tags.</li>
 </ul>
 
 <h2>Retention and deletion</h2>
-<p>Signal data lives only in memory for the session. Local settings stay until you clear the app's data or uninstall it. Purchase records are kept by Google and RevenueCat under their own policies; to ask about deletion of purchase-related data, contact us below.</p>
+<p>The saved log is kept for the period you choose (7, 30 or 90 days) and older entries are dropped automatically. You can delete it at any time with <strong>LOG → CLEAR</strong>. Safe lists, labels and local settings stay until you remove them, clear the app's data or uninstall it. Purchase records are kept by Google and RevenueCat under their own policies; to ask about deletion of purchase-related data, contact us below.</p>
 
 <h2>Children</h2>
 <p>Fleet Radar is not directed to children under 13 and we do not knowingly collect personal information from children.</p>
 
 <h2>Important notice about the information shown</h2>
-<p>Vendor and name matches are hints only, not proof of ownership or affiliation. The radar shows signal strength, not direction or location. Fleet Radar is intended for lawful, passive observation; follow the laws that apply where you are.</p>
+<p>Vendor and name matches are hints only, not proof of ownership or affiliation. The radar shows signal strength, not direction or location. Fleet Radar only hears Wi-Fi and Bluetooth signals; trackers that use only cellular or GPS are invisible to it, so not seeing one does not mean there isn't one. Fleet Radar is intended for lawful, passive observation; follow the laws that apply where you are.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the updated version will be posted at this address with a new effective date.</p>
